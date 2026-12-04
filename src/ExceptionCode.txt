@@ -1,0 +1,20 @@
+JWT : 
+INVALID_TOKEN / 401 / 토큰 위조 (액세스) / 필터
+EXPIRED_ACCESS_TOKEN / 401 / 토큰 만료 (액세스) / 필터
+EMPTY_TOKEN / 401 / 토큰 없음 (액세스) / 필터
+
+INVALID_TOKEN / 401 / 토큰 위조 (리프레시) / /api/refresh 컨트롤러 -> advice
+EXPIRED_REFRESH_TOKEN / 401 / 토큰 만료 (리프레시) / /api/refresh 컨트롤러 -> advice
+EMPTY_TOKEN / 401 / 토큰 없음 (리프레시) / /api/refresh 컨트롤러 -> advice
+
+Login : 
+LOGIN_FAILED / 401 / 로그인 실패 / 필터 (로그인 실패 핸들러)
+
+Register : 
+ACCOUNT_EXIST / 409 / 같은 이메일 / /api/member/register 컨트롤러 -> advice
+PASSWORD_MISMATCH / 400 / 비밀번호 불일치 / /api/member/register 컨트롤러 -> advice
+INVALID_FORMAT / 400 / 형식 오류 / /api/member/register 컨트롤러 -> advice
+
+ETC : 
+FORBIDDEN / 403 / 권한 없음 / 컨트롤러 (지금은 없지만 일단 일반 나머지 예외와 구분) -> advice
+ERROR / 500 / 다른 예외들 / 컨트롤러 -> advice
