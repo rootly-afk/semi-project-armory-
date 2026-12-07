@@ -3,6 +3,7 @@ package com.rootly.armoryapi.entity;
 import java.time.LocalDateTime;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -33,11 +34,11 @@ public class DrawLog {
   @GeneratedValue (strategy = GenerationType.IDENTITY)
   private Long dno;
 
-  @ManyToOne
+  @ManyToOne (fetch = FetchType.LAZY)
   @JoinColumn (name = "member_email")
   private Member member;
 
-  @ManyToOne
+  @ManyToOne (fetch = FetchType.LAZY)
   @JoinColumn (name = "item_ino")
   private Item item;
 

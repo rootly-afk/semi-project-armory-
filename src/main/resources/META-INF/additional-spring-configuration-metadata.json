@@ -24,6 +24,16 @@
       "name": "com.rootly.jwt.refreshtoken.regen.min",
       "type": "java.lang.String",
       "description": "A description for 'com.rootly.jwt.refreshtoken.regen.min'"
+    },
+    {
+      "name": "com.rootly.draw.limit.per.day",
+      "type": "java.lang.String",
+      "description": "A description for 'com.rootly.draw.limit.per.day'"
+    },
+    {
+      "name": "com.rootly.server.zoneid",
+      "type": "java.lang.String",
+      "description": "A description for 'com.rootly.server.zoneid'"
     }
   ]
 }
