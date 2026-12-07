@@ -1,6 +1,6 @@
 package com.rootly.armoryapi.repository;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -33,7 +33,7 @@ public class ItemCollectionRepositoryTests {
     .member(member)
     .item(item1)
     .count(1)
-    .firstAcquiredAt(LocalDate.now())
+    .firstAcquiredAt(LocalDateTime.now())
     .build();
 
     ItemCollection itemCollection2 = ItemCollection
@@ -41,7 +41,7 @@ public class ItemCollectionRepositoryTests {
     .member(member)
     .item(item2)
     .count(1)
-    .firstAcquiredAt(LocalDate.now())
+    .firstAcquiredAt(LocalDateTime.now())
     .build();
 
     itemCollectionRepository.save(itemCollection1);

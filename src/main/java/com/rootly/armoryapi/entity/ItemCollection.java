@@ -1,6 +1,6 @@
 package com.rootly.armoryapi.entity;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -41,7 +41,7 @@ public class ItemCollection {
 
   private int count;
 
-  private LocalDate firstAcquiredAt;
+  private LocalDateTime firstAcquiredAt;
 
   public void changeCount(int count) {
     this.count = count;

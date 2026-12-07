@@ -1,6 +1,6 @@
 package com.rootly.armoryapi.dto;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 import com.rootly.armoryapi.entity.Category;
 import com.rootly.armoryapi.entity.Grade;
@@ -40,5 +40,5 @@ public class ItemListDTO {
 
   private int count;
 
-  private LocalDate firstAcquiredAt;
+  private LocalDateTime firstAcquiredAt;
 }
