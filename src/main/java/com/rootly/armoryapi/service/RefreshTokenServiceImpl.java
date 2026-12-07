@@ -3,6 +3,7 @@ package com.rootly.armoryapi.service;
 import java.util.Map;
 import java.util.Optional;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -27,15 +28,29 @@ public class RefreshTokenServiceImpl implements RefreshTokenService {
   private final MemberRepository memberRepository;
   private final JWTUtil jwtUtil;
 
-  public Map<String, String> getTokens(String authorization, String oldRefreshToken) {
-    Map<String, Object> oldClaims;
+  @Value("${com.rootly.jwt.refreshtoken.regen.min}")
+  private int refreshTokenRegenMin;
 
-    if(oldRefreshToken == null) {
+  public Map<String, String> getTokens(String authorization, String oldRefreshToken) {
+
+    Map<String, Object> oldClaims = validateRefreshToken(oldRefreshToken);
+
+    Map<String, Object> claims = getClaimsByEmail((String) oldClaims.get("email"));
+
+    String refreshToken = getNewOrOldRefreshToken(oldRefreshToken, oldClaims, claims);
+
+    String accessToken = getNewOrOldAccessToken(authorization, claims);
+
+    return Map.of("accessToken", accessToken, "refreshToken", refreshToken);
+  }
+
+  private Map<String, Object> validateRefreshToken(String refreshToken) {
+    if(refreshToken == null) {
       throw new CustomException("EMPTY_TOKEN", HttpServletResponse.SC_UNAUTHORIZED);
     }
 
     try {
-      oldClaims = jwtUtil.validateToken(oldRefreshToken);
+      return jwtUtil.validateToken(refreshToken);
     }
     catch(ExpiredJwtException e) {
       throw new CustomException("EXPIRED_REFRESH_TOKEN", HttpServletResponse.SC_UNAUTHORIZED);
@@ -43,37 +58,12 @@ public class RefreshTokenServiceImpl implements RefreshTokenService {
     catch(JwtException e) {
       throw new CustomException("INVALID_TOKEN", HttpServletResponse.SC_UNAUTHORIZED);
     }
-
-    Map<String, Object> claims = getClaimsByEmail((String) oldClaims.get("email"));
-
-    String newRefreshToken = oldRefreshToken;
-    if(!isLeftMin((Integer) oldClaims.get("exp"), 60)) {
-      newRefreshToken = jwtUtil.generateToken(claims, 60 * 24);
-    }
-
-    try {
-      if(authorization != null && authorization.startsWith("Bearer ")) {
-        String oldAccessToken = authorization.substring(7);
-        jwtUtil.validateToken(oldAccessToken);
-
-        return Map.of("accessToken", oldAccessToken, "refreshToken", newRefreshToken);
-      }
-    }
-    catch(JwtException e) {
-      log.info("ACCESSTOKEN UNAUTHORIZED");
-    }
-
-    String newAccessToken = jwtUtil.generateToken(claims, 10);
-
-    return Map.of("accessToken", newAccessToken, "refreshToken", newRefreshToken);
   }
 
   private Map<String, Object> getClaimsByEmail(String email) {
-    Optional<Member> result = memberRepository.findById(email);
-    if(result.isEmpty()) {
-      throw new CustomException("INVALID_TOKEN", HttpServletResponse.SC_UNAUTHORIZED);
-    }
-    Member member = result.get();
+    Member member = memberRepository.findById(email)
+    .orElseThrow(()->new CustomException("INVALID_TOKEN", HttpServletResponse.SC_UNAUTHORIZED));
+
     Map<String, Object> claims = new MemberDTO(
       member.getEmail(),
       member.getPw(),
@@ -88,5 +78,28 @@ public class RefreshTokenServiceImpl implements RefreshTokenService {
     int leftMin = (int) ((exp * 1000L - System.currentTimeMillis()) / (60 * 1000));
 
     return leftMin >= min;
+  }
+
+  private String getNewOrOldRefreshToken(String refreshToken, Map<String, Object> oldClaims, Map<String, Object> claims) {
+    if(!isLeftMin((Integer) oldClaims.get("exp"), refreshTokenRegenMin)) {
+      return jwtUtil.generateToken(claims, jwtUtil.getRefreshMin());
+    }
+    return refreshToken;
+  }
+
+  private String getNewOrOldAccessToken(String authorization, Map<String, Object> claims) {
+  try {
+    if(authorization != null && authorization.startsWith("Bearer ")) {
+      String oldAccessToken = authorization.substring(7);
+      jwtUtil.validateToken(oldAccessToken);
+
+      return oldAccessToken;
+    }
+  }
+  catch(JwtException e) {
+    log.info("ACCESSTOKEN UNAUTHORIZED");
+  }
+
+  return jwtUtil.generateToken(claims, jwtUtil.getAccessMin());
   }
 }

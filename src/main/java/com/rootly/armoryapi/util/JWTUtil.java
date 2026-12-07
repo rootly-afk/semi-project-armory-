@@ -19,6 +19,20 @@ public class JWTUtil {
   @Value ("${com.rootly.jwt.key}")
   private String key;
 
+  @Value ("${com.rootly.jwt.accesstoken.available.min}")
+  private int defaultAccessTokenAvailableMin;
+
+  @Value ("${com.rootly.jwt.refreshtoken.available.min}")
+  private int defaultRefreshTokenAvailableMin;
+
+  public int getAccessMin() {
+    return defaultAccessTokenAvailableMin;
+  }
+
+  public int getRefreshMin() {
+    return defaultRefreshTokenAvailableMin;
+  }
+
   public String generateToken(Map<String, Object> valueMap, int availableMin) {
     SecretKey secretKey = null;
 

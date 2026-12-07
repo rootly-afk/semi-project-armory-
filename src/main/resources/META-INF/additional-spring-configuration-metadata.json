@@ -9,6 +9,21 @@
       "name": "com.rootly.jwt.key",
       "type": "java.lang.String",
       "description": "A description for 'com.rootly.jwt.key'"
+    },
+    {
+      "name": "com.rootly.jwt.accesstoken.available.min",
+      "type": "java.lang.String",
+      "description": "A description for 'com.rootly.jwt.accesstoken.available.min'"
+    },
+    {
+      "name": "com.rootly.jwt.refreshtoken.available.min",
+      "type": "java.lang.String",
+      "description": "A description for 'com.rootly.jwt.refreshtoken.available.min'"
+    },
+    {
+      "name": "com.rootly.jwt.refreshtoken.regen.min",
+      "type": "java.lang.String",
+      "description": "A description for 'com.rootly.jwt.refreshtoken.regen.min'"
     }
   ]
 }

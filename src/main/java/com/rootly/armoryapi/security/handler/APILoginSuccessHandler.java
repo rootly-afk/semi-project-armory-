@@ -26,8 +26,8 @@ public class APILoginSuccessHandler implements AuthenticationSuccessHandler {
     MemberDTO memberDTO = (MemberDTO) authentication.getPrincipal();
     Map<String, Object> claims = memberDTO.getClaims();
 
-    String accessToken = jwtUtil.generateToken(claims, 10);
-    String refreshToken = jwtUtil.generateToken(claims, 60 * 24);
+    String accessToken = jwtUtil.generateToken(claims, jwtUtil.getAccessMin());
+    String refreshToken = jwtUtil.generateToken(claims, jwtUtil.getRefreshMin());
 
     claims.put("accessToken", accessToken);
     claims.put("refreshToken", refreshToken);
