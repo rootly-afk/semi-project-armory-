@@ -12,7 +12,6 @@ import com.rootly.armoryapi.repository.MemberRepository;
 
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.log4j.Log4j2;
 
 @Service 
 @Transactional 
