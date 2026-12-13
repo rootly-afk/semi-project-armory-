@@ -6,6 +6,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import com.rootly.armoryapi.entity.Grade;
 import com.rootly.armoryapi.entity.Item;
 
 public interface ItemRepository extends JpaRepository<Item, Long>{
@@ -15,4 +16,7 @@ public interface ItemRepository extends JpaRepository<Item, Long>{
     order by i.ino
   """)
   List<Object[]> getItemListWithCollection(@Param("email") String email);
+  
+  @Query("select i from Item i where i.grade = :grade order by i.ino")
+  List<Item> getItemListByGrade(@Param("grade") Grade grade);
 }
